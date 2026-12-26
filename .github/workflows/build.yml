@@ -26,7 +26,12 @@ jobs:
       - name: Build
         run: |
           if [ -d Planer ]; then cd Planer; fi
+          echo "=== Файлы в текущей папке ==="
+          ls -la
+          echo "=== Содержимое settings.gradle.kts ==="
+          cat settings.gradle.kts
           gradle assembleDebug --no-daemon
+
 
       - uses: actions/upload-artifact@v4
         with:
